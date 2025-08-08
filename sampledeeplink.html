@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    window.onload = function () {
+      var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+      // Replace with your app links
+      var androidAppLink = "https://play.google.com/store/apps/details?id=com.wt.bimb"; // 🔁 Replace this
+      var iosAppLink = "https://apps.apple.com/app/id1234567890"; // 🔁 Replace this
+      var fallbackLink = "https://www.bimb.pics"; // Optional fallback
+
+      if (/android/i.test(userAgent)) {
+        window.location.href = androidAppLink;
+      } else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+        window.location.href = iosAppLink;
+      } else {
+        window.location.href = fallbackLink;
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      padding: 50px;
+      background-color: #f5f5f5;
+    }
+    .message {
+      font-size: 1.2em;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <p class="message">Redirecting you to the app store...</p>
+</body>
+</html>
